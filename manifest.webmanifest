@@ -1,0 +1,17 @@
+{
+  "name": "คู่มือสื่อสารกับผู้ป่วยต่างชาติ ER/EMS",
+  "short_name": "ER Phrasebook",
+  "description": "ประโยคซักประวัติ ขอทำหัตถการ และสื่อสารกับผู้ป่วยต่างชาติ 8 ภาษา พร้อมเสียงอ่าน",
+  "lang": "th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#c0392b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

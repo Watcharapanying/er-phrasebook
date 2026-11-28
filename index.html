@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือสื่อสารกับผู้ป่วยต่างชาติ ER/EMS</title>
+<meta name="theme-color" content="#c0392b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ER Phrasebook">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#667085;--line:#e3e6ec;--brand:#c0392b;--brand2:#fdecea;--blue:#1f5fbf;--blue2:#e8f0fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',system-ui,sans-serif;line-height:1.5}
+header{background:var(--brand);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px 'Noto Sans Thai',sans-serif;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#q{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:14px 'Noto Sans Thai',sans-serif;background:#fff}
+main{max-width:760px;margin:0 auto;padding:12px 12px 60px}
+section{margin-bottom:26px;scroll-margin-top:110px}
+section>h2{font-size:18px;margin:6px 2px 10px;display:flex;align-items:center;gap:8px}
+section>h2 .n{background:var(--brand);color:#fff;border-radius:8px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--brand)}
+.card h3 small{color:var(--mute);font-weight:400;margin-left:4px}
+.ph{padding:7px 0;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}
+.ph .t{flex:1;min-width:0}
+.spk{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--blue2);color:var(--blue);font-size:17px;cursor:pointer;line-height:1;padding:0}
+.spk.playing{background:var(--blue);color:#fff}
+.pic .spk{width:32px;height:32px;font-size:14px;margin-top:4px}
+.tools{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}
+.tools label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.tl[dir=rtl]{text-align:right}
+.tl{display:none;font-weight:700;font-size:17px;line-height:1.45;margin-bottom:2px}
+body.alt .tl{display:block}
+body.alt .ph .en,body.alt .pic .en{font-weight:400;font-size:12.5px;color:var(--mute)}
+body.alt .th{font-size:12px}
+.langs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px 0 6px}
+.langs::-webkit-scrollbar{display:none}
+.lg{flex:none;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:5px 11px;font:600 13px 'Noto Sans Thai',sans-serif;cursor:pointer}
+.lg.on{background:var(--blue);color:#fff}
+#toast{position:fixed;left:12px;right:12px;bottom:16px;background:#1d2330;color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;z-index:20;display:none}
+.ph:first-of-type{border-top:0}
+.en{font-weight:600;font-size:15px}
+.th{color:var(--mute);font-size:13px}
+.note{background:var(--blue2);border-left:4px solid var(--blue);border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+.warn{background:var(--brand2);border-left:4px solid var(--brand);border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:10px}
+.pic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.pic svg{width:100%;height:auto;max-height:72px;color:#33415c}
+.pic .en{font-size:12.5px;line-height:1.3;margin-top:4px}
+.pic .th{font-size:11.5px}
+.pain{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
+.pain div{text-align:center;font-size:12px;font-weight:600}
+.pain svg{width:100%;height:auto}
+.abcde{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.abcde div{background:#fff;border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px;font-size:11px;line-height:1.3}
+.abcde b{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--brand);color:#fff;margin:0 auto 4px;font-size:15px}
+.body{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.body .pic{flex:1;max-width:190px}
+.body svg{max-height:210px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 30px}
+@media print{.bar{display:none}header{background:none;color:#000;padding:0}section{break-inside:avoid-page}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>คู่มือสื่อสารกับผู้ป่วยต่างชาติ (ER / EMS)</h1>
+  <p>ประโยคภาษาอังกฤษ + คำแปลไทย + รูปประกอบ ตามแบบบันทึกทางการพยาบาลงานอุบัติเหตุและฉุกเฉิน</p>
+</header>
+<div class="bar">
+  <div class="langs" id="langs"></div>
+  <div class="chips" id="chips"></div>
+  <input id="q" type="search" placeholder="ค้นหา เช่น allergy, passport, เจาะเลือด">
+  <div class="tools"><span>🔊 กดไอคอนเพื่อฟังเสียงตามภาษาที่เลือก</span><label><input type="checkbox" id="slow"> พูดช้า</label></div>
+  <select id="voice" style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:13px 'Noto Sans Thai',sans-serif;background:#fff"><option value="">เสียงผู้หญิง (อัตโนมัติ)</option></select>
+</div>
+<div id="toast"></div>
+<main id="main"></main>
+<footer>ใช้ประกอบการสื่อสารเท่านั้น ไม่ใช่แนวทางการรักษา ผู้ป่วยวิกฤตให้ช่วยเหลือก่อน ซักประวัติทีหลัง</footer>
+
+<script src="tr.js"></script>
+<script>
+/* ---------- icons (inline SVG) ---------- */
+const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const ic={
+supine:`<svg viewBox="0 0 90 50"><g ${S}><line x1="4" y1="42" x2="86" y2="42" stroke-width="2" opacity=".4"/><circle cx="14" cy="32" r="6"/><path d="M22 34H62L82 34"/></g></svg>`,
+side:`<svg viewBox="0 0 90 50"><g ${S}><line x1="4" y1="42" x2="86" y2="42" stroke-width="2" opacity=".4"/><circle cx="14" cy="30" r="6"/><path d="M22 33H56L72 24M56 33L74 38"/></g></svg>`,
+prone:`<svg viewBox="0 0 90 50"><g ${S}><line x1="4" y1="42" x2="86" y2="42" stroke-width="2" opacity=".4"/><circle cx="14" cy="34" r="6"/><path d="M22 36H84M22 36L30 28"/></g></svg>`,
+headup:`<svg viewBox="0 0 90 50"><g ${S}><line x1="4" y1="44" x2="86" y2="44" stroke-width="2" opacity=".4"/><circle cx="22" cy="12" r="6"/><path d="M28 18L42 38H84"/></g></svg>`,
+legsup:`<svg viewBox="0 0 90 50"><g ${S}><line x1="4" y1="44" x2="86" y2="44" stroke-width="2" opacity=".4"/><circle cx="12" cy="36" r="6"/><path d="M20 38H50L84 24"/></g></svg>`,
+sit:`<svg viewBox="0 0 90 50"><g ${S}><circle cx="30" cy="8" r="6"/><path d="M30 15V32H56V46M14 46V32"/></g></svg>`,
+stand:`<svg viewBox="0 0 90 50"><g ${S}><circle cx="45" cy="7" r="6"/><path d="M45 14V32M45 32L36 48M45 32L54 48M45 18L34 28M45 18L56 28"/></g></svg>`,
+wheel:`<svg viewBox="0 0 90 50"><g ${S}><circle cx="34" cy="8" r="6"/><path d="M34 15V30H56L64 44"/><circle cx="36" cy="38" r="9"/></g></svg>`,
+fist:`<svg viewBox="0 0 60 60"><g ${S}><rect x="14" y="22" width="32" height="26" rx="8"/><path d="M22 22v-6M30 22v-8M38 22v-6M46 30l6-4"/></g></svg>`,
+open:`<svg viewBox="0 0 60 60"><g ${S}><path d="M18 52V30L12 22M22 30V10M30 30V6M38 30V10M46 30V16"/><path d="M18 52H44V30"/></g></svg>`,
+arm:`<svg viewBox="0 0 60 60"><g ${S}><path d="M6 36H54"/><path d="M40 28L44 36M46 26L48 36" stroke-width="2"/><path d="M12 42V46M20 42V46" stroke-width="2" opacity=".5"/></g></svg>`,
+breath:`<svg viewBox="0 0 60 60"><g ${S}><path d="M30 8V30M30 30C30 40 20 46 14 52M30 30C30 40 40 46 46 52"/><path d="M22 14C14 16 10 24 12 34M38 14C46 16 50 24 48 34" opacity=".6"/></g></svg>`,
+ekg:`<svg viewBox="0 0 60 60"><g ${S}><path d="M4 32H16L20 20L26 46L32 14L36 32H56"/></g></svg>`,
+bp:`<svg viewBox="0 0 60 60"><g ${S}><rect x="10" y="22" width="30" height="20" rx="4"/><path d="M40 32H48C52 32 52 44 46 46"/><circle cx="50" cy="48" r="4"/></g></svg>`,
+dtx:`<svg viewBox="0 0 60 60"><g ${S}><path d="M26 6V30M20 30H32V44L26 52L20 44Z"/><path d="M44 36C44 36 38 44 38 48A6 6 0 0 0 50 48C50 44 44 36 44 36Z" fill="currentColor" stroke="none" opacity=".7"/></g></svg>`,
+look:`<svg viewBox="0 0 60 60"><g ${S}><path d="M4 30C14 14 46 14 56 30C46 46 14 46 4 30Z"/><circle cx="30" cy="30" r="7"/></g></svg>`,
+neck:`<svg viewBox="0 0 60 60"><g ${S}><circle cx="30" cy="16" r="9"/><path d="M18 46C18 36 42 36 42 46"/><path d="M20 28H40" stroke-width="5"/><path d="M8 8L16 14M52 8L44 14" stroke-width="2"/></g></svg>`
+};
+function face(level){
+  const cols=['#2e9e5b','#7ab648','#e3b505','#f08a24','#e0552b','#c0392b'];
+  const mouths=['M20 42Q30 52 40 42','M21 43Q30 49 39 43','M21 44H39','M21 47Q30 41 39 47','M20 49Q30 38 40 49','M20 50Q30 38 40 50'];
+  const tear=level===5?'<path d="M21 31Q18 38 21 40Q24 38 21 31Z" fill="#4aa3df" stroke="none"/>':'';
+  return `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="${cols[level]}22" stroke="${cols[level]}" stroke-width="3"/><circle cx="22" cy="26" r="2.6" fill="#333"/><circle cx="38" cy="26" r="2.6" fill="#333"/><path d="${mouths[level]}" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>${tear}</svg>`;
+}
+const bodyFront=`<svg viewBox="0 0 100 220"><g fill="#eef1f6" stroke="#33415c" stroke-width="2.5" stroke-linejoin="round"><circle cx="50" cy="16" r="12"/><path d="M44 28H56V34C74 36 80 44 82 64L86 104H76L72 74L70 120L72 206H58L52 130H48L42 206H28L30 120L28 74L24 104H14L18 64C20 44 26 36 44 34Z"/></g><text x="50" y="214" text-anchor="middle" font-size="11" fill="#667085">FRONT / ด้านหน้า</text></svg>`;
+const bodyBack=`<svg viewBox="0 0 100 220"><g fill="#eef1f6" stroke="#33415c" stroke-width="2.5" stroke-linejoin="round"><circle cx="50" cy="16" r="12"/><path d="M44 28H56V34C74 36 80 44 82 64L86 104H76L72 74L70 120L72 206H58L52 130H48L42 206H28L30 120L28 74L24 104H14L18 64C20 44 26 36 44 34Z"/><path d="M50 36V120" stroke-dasharray="3 4" stroke-width="2"/></g><text x="50" y="214" text-anchor="middle" font-size="11" fill="#667085">BACK / ด้านหลัง</text></svg>`;
+
+/* ---------- helpers ---------- */
+const P=(en,th)=>({en,th});
+const SPK='<button class="spk" type="button" aria-label="ฟังเสียง">🔊</button>';
+const PHR=[];
+const ph=(en,th)=>{PHR.push(en);return `<div class="ph" data-en="${en.replace(/"/g,'&quot;')}"><div class="t"><div class="tl"></div><div class="en">${en}</div><div class="th">${th}</div></div>${SPK}</div>`};
+const pic=(svg,en,th)=>{PHR.push(en);return `<div class="pic" data-en="${en.replace(/"/g,'&quot;')}">${svg}<div class="tl"></div><div class="en">${en}</div><div class="th">${th}</div>${SPK}</div>`};
+const card=(title,th,items)=>`<div class="card"><h3>${title}${th?`<small>${th}</small>`:''}</h3>${items.map(i=>ph(i[0],i[1])).join('')}</div>`;
+const note=t=>`<div class="note">${t}</div>`;
+const warn=t=>`<div class="warn">${t}</div>`;
+
+/* ---------- content ---------- */
+const sections=[
+{id:'greet',name:'ทักทาย/เอกสาร',html:()=>
+ note('ถามทีละคำถาม พูดช้า ชัด สบตา ถ้าไม่เข้าใจให้ใช้แอปแปลภาษา หรือหาล่าม/ญาติ')+
+ card('แนะนำตัว','Introduction',[
+  ['Hello, I\'m [name], a nurse / paramedic in the emergency room. I\'ll take care of you.','สวัสดีค่ะ ดิฉันชื่อ... เป็นพยาบาล/นักฉุกเฉินการแพทย์ จะดูแลคุณนะคะ'],
+  ['Can you speak English?','พูดภาษาอังกฤษได้ไหมคะ'],
+  ['What language do you speak?','คุณพูดภาษาอะไรคะ'],
+  ['Shall I call a translator?','ให้เรียกล่ามไหมคะ']])+
+ card('ขอพาสปอร์ต/ข้อมูลลงทะเบียน','ชื่อ-สกุล อายุ HN',[
+  ['May I see your passport, please? I need it to register you.','ขอดูพาสปอร์ตหน่อยค่ะ เพื่อลงทะเบียน'],
+  ['Could you spell your full name for me?','ช่วยสะกดชื่อ-นามสกุลเต็มให้หน่อยค่ะ'],
+  ['What is your date of birth? / How old are you?','วันเกิดวันที่เท่าไร / อายุเท่าไรคะ'],
+  ['Which country are you from?','คุณมาจากประเทศอะไรคะ'],
+  ['Do you have any ID or a photo of your passport?','มีบัตรประจำตัวหรือรูปถ่ายพาสปอร์ตไหมคะ'],
+  ['What is your phone number? Where are you staying?','เบอร์โทรอะไร พักที่ไหนคะ']])
+},
+{id:'form',name:'ซักตามฟอร์ม',html:()=>
+ warn('ผู้ป่วยวิกฤต (Resuscitation / Emergency) ให้ช่วยเหลือก่อน แล้วค่อยซักประวัติและขอพาสปอร์ตทีหลัง')+
+ card('มาถึง / ส่งโดย','วิธีการมา',[
+  ['How did you get here?','คุณมาโรงพยาบาลอย่างไรคะ'],
+  ['Did you walk in, come by wheelchair, or by ambulance?','เดินมา รถเข็นนั่ง/นอน หรือรถพยาบาล'],
+  ['Who brought you here?','ใครพามาคะ']])+
+ card('อาการสำคัญ','Chief complaint',[
+  ['What happened? / What\'s the problem today?','เกิดอะไรขึ้นคะ / วันนี้เป็นอะไรมา'],
+  ['Where does it hurt?','เจ็บตรงไหนคะ'],
+  ['When did it start? (date and time)','เริ่มเป็นเมื่อไร (วัน/เวลา)']])+
+ card('แพ้ยา/โรคประจำตัว','Allergy & history',[
+  ['Do you have any allergies to medicine, food, or anything?','แพ้ยา อาหาร หรืออะไรไหมคะ'],
+  ['What happens when you have it?','แพ้แล้วมีอาการอย่างไร'],
+  ['Do you have any medical conditions, like diabetes, high blood pressure, or heart disease?','มีโรคประจำตัวไหม เช่น เบาหวาน ความดัน หัวใจ'],
+  ['Do you take any regular medications?','กินยาอะไรประจำไหมคะ'],
+  ['Have you had any surgery?','เคยผ่าตัดไหมคะ'],
+  ['Have you had any seizure?','เคยชักไหมคะ']])+
+ card('น้ำหนัก/ส่วนสูง','BW / Height',[
+  ['What is your weight and height?','น้ำหนัก ส่วนสูงเท่าไรคะ (ถ้าบอกเป็นปอนด์/ฟุต ให้แปลงเป็น kg/cm)']])
+},
+{id:'pain',name:'ความเจ็บ/ชี้ตำแหน่ง',html:()=>
+ note('ให้ผู้ป่วยชี้ที่ภาพ ช่วยได้มากเมื่อสื่อสารไม่ได้')+
+ `<div class="card"><h3>ระดับความเจ็บปวด 0–10<small>Pain scale</small></h3><div class="pain">${[0,1,2,3,4,5].map(i=>`<div>${face(i)}${i*2}</div>`).join('')}</div>
+ ${ph('Please point to the number or face. 0 is no pain, 10 is the worst pain.','ชี้ตัวเลขหรือหน้า 0 = ไม่เจ็บ, 10 = เจ็บมากที่สุด')}</div>`+
+ `<div class="card"><h3>ชี้ตำแหน่งที่เจ็บ<small>Show me where</small></h3><div class="body"><div class="pic">${bodyFront}</div><div class="pic">${bodyBack}</div></div>
+ ${ph('Please show me where it hurts.','ช่วยชี้ตรงที่เจ็บหน่อยค่ะ')}</div>`+
+ card('OPQRST ใช้กับทุกอาการเจ็บ','',[
+  ['Onset: When did it start? Suddenly or gradually?','เริ่มเมื่อไร ทันทีหรือค่อย ๆ เป็น'],
+  ['Provocation: What makes it better or worse?','อะไรทำให้ดีขึ้น/แย่ลง'],
+  ['Quality: What does it feel like? Sharp, dull, pressure?','ลักษณะเจ็บ แปลบ ตื้อ แน่น'],
+  ['Radiation: Does it spread anywhere?','ร้าวไปที่ไหนไหม'],
+  ['Severity: Pain score 0 to 10?','ระดับความเจ็บ 0-10'],
+  ['Time: Is it constant or on and off?','เจ็บตลอดหรือเป็น ๆ หาย ๆ']])
+},
+{id:'sys',name:'ซักตามระบบ',html:()=>
+ card('หัวใจ/หายใจ','Cardio-respiratory',[
+  ['Do you have chest pain or tightness?','เจ็บ/แน่นหน้าอกไหม'],
+  ['Are you short of breath? Any cough?','หายใจเหนื่อยไหม ไอไหม'],
+  ['Do you feel palpitations, or like you might faint?','ใจสั่น หรือรู้สึกจะเป็นลมไหม'],
+  ['Do you have swollen legs?','ขาบวมไหม']])+
+ card('ระบบประสาท','Neuro',[
+  ['Do you have a headache? Dizziness?','ปวดหัว เวียนหัวไหม'],
+  ['Any weakness, numbness, or trouble speaking?','อ่อนแรง ชา พูดไม่ชัดไหม'],
+  ['Any vision changes?','การมองเห็นผิดปกติไหม'],
+  ['Have you had a seizure, or lost consciousness?','ชักหรือหมดสติไหม']])+
+ card('ทางเดินอาหาร','GI',[
+  ['Any nausea or vomiting? Any blood?','คลื่นไส้ อาเจียน มีเลือดไหม'],
+  ['Where is the abdominal pain?','ปวดท้องตรงไหน'],
+  ['Any diarrhea or constipation? Black stool?','ท้องเสีย ท้องผูก อุจจาระดำไหม'],
+  ['When did you last eat or drink?','กินหรือดื่มครั้งสุดท้ายเมื่อไร']])+
+ card('ปัสสาวะ/สืบพันธุ์','Urinary / OB-GYN',[
+  ['Any pain when urinating? Blood in urine?','ปัสสาวะแสบ มีเลือดไหม'],
+  ['Are you urinating less than usual?','ปัสสาวะน้อยลงไหม'],
+  ['Is there a chance you are pregnant? When was your last period?','อาจตั้งครรภ์ไหม ประจำเดือนครั้งล่าสุดเมื่อไร'],
+  ['Any vaginal bleeding?','มีเลือดออกทางช่องคลอดไหม']])+
+ card('ไข้/ติดเชื้อ','Fever / infection',[
+  ['Have you had a fever or chills?','มีไข้ หนาวสั่นไหม'],
+  ['Any rash, sore throat, or body aches?','ผื่น เจ็บคอ ปวดเมื่อยไหม'],
+  ['Any animal bites, or contact with sick people?','ถูกสัตว์กัด หรือสัมผัสคนป่วยไหม'],
+  ['Have you traveled recently?','เพิ่งเดินทางมาจากที่อื่นไหม']])+
+ card('SAMPLE ถามทุกราย','',[
+  ['S – Signs/Symptoms','อาการที่เป็น'],
+  ['A – Any allergies?','แพ้อะไรไหม'],
+  ['M – What medications do you take? Blood thinners?','ยาที่กิน ยาละลายลิ่มเลือดไหม'],
+  ['P – Any medical conditions or surgeries?','โรคประจำตัว ผ่าตัด'],
+  ['L – When did you last eat or drink?','อาหาร/น้ำมื้อสุดท้าย'],
+  ['E – What happened before this started?','เหตุการณ์ก่อนเริ่มมีอาการ']])+
+ card('พฤติกรรมเสี่ยง','Risk factors',[
+  ['Have you had alcohol or any drugs today?','วันนี้ดื่มแอลกอฮอล์หรือใช้ยา/สารเสพติดไหม'],
+  ['Do you smoke?','สูบบุหรี่ไหม'],
+  ['Any recent diving, motorbike rental, or water activities?','เพิ่งดำน้ำ เช่ามอเตอร์ไซค์ เล่นกิจกรรมทางน้ำไหม']])
+},
+{id:'trauma',name:'อุบัติเหตุ',html:()=>
+ note('ประเมิน ABCDE ก่อนเสมอ ถ้าผู้ป่วยสับสนหรือซึม ให้ถามเพื่อนหรือพยานแทน')+
+ `<div class="abcde"><div><b>A</b>Airway<br>ทางเดินหายใจ</div><div><b>B</b>Breathing<br>การหายใจ</div><div><b>C</b>Circulation<br>การไหลเวียน</div><div><b>D</b>Disability<br>ระบบประสาท</div><div><b>E</b>Exposure<br>เปิดดูทั้งตัว</div></div>`+
+ card('เหตุการณ์','Event',[
+  ['What happened? Tell me step by step.','เกิดอะไรขึ้น เล่าเป็นขั้นตอน'],
+  ['When and where did it happen?','เกิดเมื่อไร ที่ไหน'],
+  ['Did anyone see it? Who called for help?','ใครเห็นเหตุการณ์ ใครแจ้งขอความช่วยเหลือ']])+
+ card('มอเตอร์ไซค์/จักรยาน','Motorbike / bicycle',[
+  ['Were you driving or a passenger?','เป็นคนขับหรือคนซ้อน'],
+  ['Were you wearing a helmet? Did it come off?','สวมหมวกกันน็อกไหม หลุดไหม'],
+  ['How fast were you going? What did you hit?','ขับเร็วเท่าไร ชนอะไร'],
+  ['Were you thrown from the bike?','กระเด็นออกจากรถไหม']])+
+ card('รถยนต์','Car',[
+  ['Were you wearing a seatbelt? Did the airbag open?','คาดเข็มขัดไหม ถุงลมนิรภัยทำงานไหม'],
+  ['Where were you sitting? Did the car roll over?','นั่งตำแหน่งไหน รถพลิกคว่ำไหม']])+
+ card('ตกจากที่สูง/ลื่นล้ม','Fall',[
+  ['How high was the fall? What did you land on?','ตกจากความสูงเท่าไร ลงพื้นอะไร'],
+  ['Did you feel dizzy or faint before you fell?','ก่อนล้มมีเวียนหัวหรือเป็นลมไหม']])+
+ card('จมน้ำ/กิจกรรมทางน้ำ/สัตว์','Water / animals',[
+  ['How long were you underwater? Who pulled you out?','จมน้ำนานเท่าไร ใครช่วยขึ้นมา'],
+  ['Did you dive, jet ski, or use a speedboat?','ดำน้ำ เจ็ตสกี หรือสปีดโบ๊ตไหม'],
+  ['Any jellyfish or marine animal sting?','ถูกแมงกะพรุน/สัตว์ทะเลต่อยไหม'],
+  ['What animal bit you? Was it vaccinated?','สัตว์อะไรกัด ฉีดวัคซีนไหม']])+
+ card('ศีรษะ/กระดูกสันหลัง','Head & spine',[
+  ['Did you hit your head? Did you lose consciousness? For how long?','ศีรษะกระแทกไหม หมดสติไหม นานเท่าไร'],
+  ['Do you remember the accident?','จำเหตุการณ์ได้ไหม'],
+  ['Any headache, vomiting, or confusion since then?','หลังเกิดเหตุปวดหัว อาเจียน สับสนไหม'],
+  ['Any neck or back pain? Numbness or weakness in your arms or legs?','ปวดคอ/หลัง ชาหรืออ่อนแรงแขนขาไหม']])+
+ card('ช่องอก/ท้อง/แขนขา/แผล','Chest, abdomen, limbs, wounds',[
+  ['Any difficulty breathing or chest pain when you breathe?','หายใจลำบากหรือเจ็บเวลาหายใจไหม'],
+  ['Any abdominal pain? Blood in urine?','ปวดท้อง ปัสสาวะเป็นเลือดไหม'],
+  ['Can you move it? Can you feel your fingers and toes?','ขยับได้ไหม รู้สึกนิ้วมือนิ้วเท้าไหม'],
+  ['Any bleeding? How much?','เลือดออกไหม ประมาณเท่าไร'],
+  ['When was your last tetanus shot?','ฉีดบาดทะยักครั้งสุดท้ายเมื่อไร']])+
+ card('ก่อนเกิดเหตุ/ปฐมพยาบาล','Before & first aid',[
+  ['Did you drink alcohol or take any drugs before the accident?','ก่อนเกิดเหตุดื่มเหล้าหรือใช้ยาไหม'],
+  ['Did you have chest pain, a seizure, or a blackout before it happened?','ก่อนเกิดเหตุเจ็บหน้าอก ชัก หรือวูบไหม'],
+  ['Did anyone give you first aid, medication, or CPR?','มีใครปฐมพยาบาล ให้ยา หรือ CPR ไหม'],
+  ['Did you move after the accident?','หลังเกิดเหตุขยับตัวไหม']])
+},
+{id:'proc',name:'ขอทำหัตถการ',html:()=>
+ note('รูปแบบ: บอกว่าจะทำอะไร → เพื่ออะไร → ขออนุญาต เช่น “I need to … to … Is that okay?” และขอก่อนสัมผัสเสมอ')+
+ `<div class="pics">${pic(ic.fist,'Make a fist.','กำมือ')}${pic(ic.open,'Open your hand.','แบมือ')}${pic(ic.arm,'Keep your arm straight.','เหยียดแขนตรง')}${pic(ic.breath,'Breathe in / out.','หายใจเข้า/ออก')}${pic(ic.look,'Follow my finger.','มองตามนิ้ว')}${pic(ic.neck,"Don't move your neck.",'ห้ามขยับคอ')}</div>`+
+ card('เจาะเลือด / ให้น้ำเกลือ','Blood draw / IV',[
+  ['I need to take some blood for tests. Is that okay?','ขอเจาะเลือดตรวจนะคะ ได้ไหมคะ'],
+  ['I\'m going to put in an IV line to give you fluids and medicine.','จะใส่สายน้ำเกลือเพื่อให้น้ำและยา'],
+  ['Do you feel faint with needles?','กลัวเข็มหรือหน้ามืดเวลาโดนเข็มไหม'],
+  ['Please make a fist. / Open your hand.','กำมือ / แบมือ'],
+  ['You will feel a small pinch.','จะเจ็บนิดหนึ่งนะคะ']])+
+ `<div class="pics">${pic(ic.dtx,'Check blood sugar','เจาะ DTX')}${pic(ic.bp,'Blood pressure','วัดความดัน')}${pic(ic.ekg,'EKG','คลื่นหัวใจ')}</div>`+
+ card('เจาะ DTX','Blood sugar',[
+  ['I need to check your blood sugar. I\'ll prick your finger.','ขอเจาะน้ำตาลปลายนิ้วนะคะ'],
+  ['Please give me your hand. Relax your hand.','ขอมือหน่อยค่ะ ผ่อนมือ'],
+  ['Please press here.','กดตรงนี้ไว้ค่ะ']])+
+ card('วัดความดัน/ชีพจร/SpO₂/ไข้','Vital signs',[
+  ['I\'m going to check your blood pressure. Please relax your arm.','จะวัดความดัน ผ่อนแขนนะคะ'],
+  ['Please don\'t talk or move while I measure.','ห้ามพูดหรือขยับตอนวัด'],
+  ['I\'ll put this on your finger to check your oxygen.','ใส่ที่นิ้วเพื่อวัดออกซิเจน'],
+  ['I\'ll check your temperature.','ขอวัดไข้นะคะ']])+
+ card('ตรวจคลื่นไฟฟ้าหัวใจ','EKG',[
+  ['I need to check your heart with an EKG. It doesn\'t hurt.','ขอตรวจคลื่นหัวใจ ไม่เจ็บค่ะ'],
+  ['I\'ll put stickers on your chest, arms, and legs.','จะติดแผ่นที่หน้าอก แขน ขา'],
+  ['May I open your shirt a little?','ขอเปิดเสื้อหน่อยได้ไหมคะ'],
+  ['Please lie flat and stay still. Don\'t talk.','นอนราบ อยู่นิ่ง ห้ามพูด'],
+  ['Breathe normally.','หายใจปกติค่ะ']])+
+ card('ออกซิเจน/พ่นยา/ปัสสาวะ','O₂ / nebulizer / urine',[
+  ['I\'ll give you oxygen to help you breathe.','จะให้ออกซิเจนช่วยหายใจ'],
+  ['Please breathe in and out normally through your mouth.','หายใจเข้าออกทางปากตามปกติ'],
+  ['I need a urine sample. Please urinate into this cup.','ขอปัสสาวะใส่ถ้วยนี้ค่ะ']])+
+ card('ล้างแผล/ฉีดยา/ตรวจร่างกาย','Wound / injection / exam',[
+  ['I\'m going to clean your wound. It may sting.','จะล้างแผล อาจแสบนะคะ'],
+  ['I\'ll give you an injection for pain / for tetanus.','จะฉีดยาแก้ปวด/บาดทะยัก'],
+  ['Please tell me if you feel dizzy or itchy.','ถ้าเวียนหัวหรือคัน บอกด้วยค่ะ'],
+  ['May I examine you here? Tell me when it hurts.','ขอตรวจตรงนี้ได้ไหม เจ็บให้บอกค่ะ'],
+  ['I\'ll move your leg gently. Tell me if it hurts.','จะขยับขาเบา ๆ เจ็บให้บอก']])+
+ card('คำสั่งสั้น ๆ','Quick commands',[
+  ['Don\'t move. / Relax.','อย่าขยับ / ผ่อนคลาย'],
+  ['Hold your breath.','กลั้นหายใจ'],
+  ['Open your mouth. Stick out your tongue.','อ้าปาก แลบลิ้น'],
+  ['Squeeze my hands.','บีบมือฉัน'],
+  ['Lift your arm / leg.','ยกแขน/ขา']])
+},
+{id:'pos',name:'ท่า/ย้ายผู้ป่วย',html:()=>
+ `<div class="pics">${pic(ic.supine,'Lie on your back.','นอนหงาย')}${pic(ic.side,'Turn onto your left / right side.','นอนตะแคงซ้าย/ขวา')}${pic(ic.prone,'Lie on your stomach.','นอนคว่ำ')}${pic(ic.headup,'Head of bed raised.','นอนหัวสูง')}${pic(ic.legsup,'Legs raised.','ยกปลายเท้าสูง')}${pic(ic.sit,'Sit up.','ลุกนั่ง')}${pic(ic.stand,'Stand up slowly.','ลุกยืนช้า ๆ')}${pic(ic.wheel,'Sit in the wheelchair.','นั่งรถเข็น')}</div>`+
+ card('ท่านอน','Lying',[
+  ['Please lie on your back. / Lie down flat.','นอนหงาย / นอนราบ'],
+  ['Please turn onto your left / right side.','ตะแคงซ้าย/ขวา'],
+  ['Please lie on your stomach.','นอนคว่ำ'],
+  ['I\'ll raise the head of the bed. / I\'ll raise your legs.','จะปรับหัวเตียงสูง / ยกขาสูง'],
+  ['Bend your knees.','งอเข่า']])+
+ card('ท่านั่ง/ยืน/เดิน','Sit / stand / walk',[
+  ['Sit up slowly. Sit with your legs hanging over the side.','ลุกนั่งช้า ๆ ห้อยขาข้างเตียง'],
+  ['Stand up slowly. I\'ll hold you.','ลุกยืนช้า ๆ จะประคองไว้'],
+  ['Let\'s walk together. Lean on me.','เดินไปด้วยกัน พิงฉันได้'],
+  ['Please sit in the wheelchair.','เชิญนั่งรถเข็น']])+
+ card('ย้ายผู้ป่วย','Moving the patient',[
+  ['We\'re going to move you to the bed. Don\'t help, we\'ll lift you.','จะย้ายขึ้นเตียง ไม่ต้องช่วยแรง เราจะยก'],
+  ['On three: one, two, three.','นับสาม: หนึ่ง สอง สาม'],
+  ['I\'ll roll you to your side. Tell me if it hurts.','จะพลิกตะแคง เจ็บให้บอก'],
+  ['Please don\'t move your neck.','ห้ามขยับคอ'],
+  ['I\'ll put a collar on your neck to keep it still.','จะใส่เฝือกคอให้นิ่ง']])+
+ card('ท่าพิเศษ','Special positions',[
+  ['Please sit up and lean forward.','นั่งโน้มตัวไปข้างหน้า (ตรวจหลัง)'],
+  ['Please cough. / Please bear down.','ไอ / เบ่ง'],
+  ['Lie down now. I\'ll help you.','นอนลงเลย จะช่วยค่ะ (เวียนหัว/จะเป็นลม)'],
+  ['Turn to your side. Here\'s a bag.','ตะแคง มีถุงให้ (อาเจียน)'],
+  ['Are you comfortable? Do you want a pillow or blanket?','สบายไหม ต้องการหมอน/ผ้าห่มไหม']])
+},
+{id:'ems',name:'ออก EMS/บนรถ',html:()=>
+ card('ถึงที่เกิดเหตุ','Arriving at the scene',[
+  ['Hello, we\'re from the emergency service. We\'re here to help.','สวัสดี เราเป็นทีมฉุกเฉิน มาช่วยค่ะ'],
+  ['I\'m [name], a paramedic. What\'s your name?','ดิฉันชื่อ... คุณชื่ออะไรคะ'],
+  ['Is anyone else hurt?','มีใครบาดเจ็บอีกไหม'],
+  ['Did you see what happened? How long ago?','เห็นเหตุการณ์ไหม เมื่อกี่นาทีก่อน'],
+  ['Please step back. We need space to work.','ขอถอยหลังหน่อย เราต้องใช้พื้นที่']])+
+ card('ประเมินเบื้องต้น','Initial assessment',[
+  ['Can you hear me? Open your eyes.','ได้ยินไหม ลืมตา'],
+  ['Can you tell me your name? Where are you now?','บอกชื่อได้ไหม ตอนนี้อยู่ที่ไหน'],
+  ['Can you breathe okay?','หายใจได้ปกติไหม'],
+  ['Please don\'t move. We\'ll check you first.','อย่าขยับ เราจะตรวจก่อน']])+
+ card('ขอนำส่ง/ปฏิเสธการนำส่ง','Transport / refusal',[
+  ['We\'d like to take you to the hospital. Is that okay?','ขอพาไปโรงพยาบาลได้ไหม'],
+  ['We\'ll put you on the stretcher. Please stay still.','จะย้ายขึ้นเปล อยู่นิ่ง ๆ'],
+  ['I understand. But you may be seriously hurt.','เข้าใจค่ะ แต่คุณอาจบาดเจ็บรุนแรง'],
+  ['If you refuse, you could get worse. Do you understand?','ถ้าปฏิเสธอาจแย่ลง เข้าใจไหม'],
+  ['Please sign here that you refuse transport.','กรุณาเซ็นปฏิเสธการนำส่ง'],
+  ['If you feel worse, call 1669 right away.','ถ้าแย่ลงโทร 1669 ทันที']])+
+ card('ขอข้อมูลสำคัญ','Key information',[
+  ['Do you have your passport or phone with you?','มีพาสปอร์ตหรือโทรศัพท์ติดตัวไหม'],
+  ['Which hotel are you staying at? Who should we call?','พักโรงแรมไหน ให้ติดต่อใคร'],
+  ['Can you bring your medication with you?','นำยาที่กินไปด้วยได้ไหม']])+
+ card('บนรถฉุกเฉิน','In the ambulance',[
+  ['We\'re going to [hospital]. About [X] minutes.','กำลังไป รพ... ประมาณ... นาที'],
+  ['Please lie down. I\'ll fasten the belt.','นอนลง จะคาดเข็มขัดให้'],
+  ['Hold on. The road may be bumpy.','จับไว้ ทางอาจกระเด้ง'],
+  ['How are you feeling? Any change?','รู้สึกอย่างไร เปลี่ยนไปไหม'],
+  ['Let me know if the pain gets worse.','ถ้าปวดมากขึ้นบอกนะ']])+
+ card('ปลอบใจ','Reassurance',[
+  ['You\'re safe now. We\'re taking care of you.','ปลอดภัยแล้ว เราดูแลอยู่'],
+  ['Take slow, deep breaths with me.','หายใจช้า ๆ ลึก ๆ ตามฉัน'],
+  ['I\'m here with you. Don\'t worry.','ฉันอยู่ตรงนี้ ไม่ต้องกังวล'],
+  ['Your friend / family can follow us to the hospital.','เพื่อน/ญาติตามไปโรงพยาบาลได้']])+
+ card('ผู้ป่วยวิกฤต/CPR (พูดกับญาติ/พยาน)','Critical / CPR',[
+  ['Is he / she breathing? Did he / she collapse?','หายใจไหม ล้มลงเมื่อไร'],
+  ['Did anyone start CPR? When?','มีใครทำ CPR ไหม เมื่อไร'],
+  ['Does he / she have heart disease or take any medicine?','มีโรคหัวใจหรือกินยาอะไรไหม'],
+  ['Please wait here. We\'re doing everything we can.','รอตรงนี้ เราทำเต็มที่']])+
+ card('ส่งต่อทีม ER (SBAR/MIST)','Handover',[
+  ['This is [name], [age], from [country]. [Mechanism/complaint]. Vital signs ... Allergy ... Given ...','นี่คือ... อายุ... สัญชาติ... อาการ/เหตุการณ์ สัญญาณชีพ แพ้ยา ยาที่ให้ไปแล้ว']])
+},
+{id:'more',name:'ยินยอม/ปิดท้าย',html:()=>
+ card('ขอความยินยอม/อธิบายแผน','Consent',[
+  ['The doctor will see you soon.','แพทย์จะมาตรวจเร็ว ๆ นี้'],
+  ['We need to do an X-ray / blood test / CT scan.','ต้องเอกซเรย์/เจาะเลือด/ซีทีสแกน'],
+  ['Do you agree to the treatment?','ยินยอมรับการรักษาไหม'],
+  ['Please sign here.','กรุณาเซ็นตรงนี้'],
+  ['We\'ll need to admit you. / You can go home after treatment.','ต้องนอนโรงพยาบาล / รักษาเสร็จกลับบ้านได้']])+
+ card('ศาสนา/วัฒนธรรม','Culture & religion',[
+  ['Do you have any religious needs we should know about?','มีข้อกำหนดทางศาสนาที่ต้องรู้ไหม'],
+  ['Would you prefer a female / male staff?','ต้องการเจ้าหน้าที่หญิง/ชายไหม'],
+  ['Do you refuse any treatment, such as blood transfusion?','ปฏิเสธการรักษาบางอย่าง เช่น เลือดไหม']])+
+ card('ผู้ป่วยกลัว/ไม่เข้าใจ','Anxious / not understanding',[
+  ['Don\'t worry, you\'re safe here. I will stay with you.','ไม่ต้องกังวล ปลอดภัยแล้ว ฉันอยู่ด้วย'],
+  ['Please tell me if you don\'t understand.','ไม่เข้าใจให้บอกนะ'],
+  ['Can you tell me what you will do at home?','กลับบ้านแล้วจะทำอย่างไรบ้าง (Teach-back)']])+
+ card('กลุ่มพิเศษ','Special groups',[
+  ['How old is your child? Birth weight? Vaccines up to date?','ลูกอายุเท่าไร น้ำหนักแรกเกิด วัคซีนครบไหม'],
+  ['How many weeks pregnant? Any complications?','ตั้งครรภ์กี่สัปดาห์ มีภาวะแทรกซ้อนไหม']])+
+ card('ประกัน/ติดต่อญาติ','Insurance & contacts',[
+  ['Do you have travel insurance? Which company?','มีประกันเดินทางไหม บริษัทอะไร'],
+  ['Who should we contact? Friend or family here?','ให้ติดต่อใคร มีเพื่อน/ญาติที่นี่ไหม'],
+  ['Do you need a medical certificate or report for insurance?','ต้องการใบรับรองแพทย์/รายงานสำหรับประกันไหม']])+
+ card('ประเมินความปลอดภัย','Safety screening',[
+  ['Do you feel safe at home / with the person with you?','รู้สึกปลอดภัยที่บ้าน/กับคนที่มาด้วยไหม'],
+  ['Any thoughts of hurting yourself?','มีความคิดทำร้ายตัวเองไหม']])+
+ card('จำหน่าย/คำแนะนำ','Discharge',[
+  ['Do you have any questions?','มีคำถามไหมคะ'],
+  ['Please come back if you have fever, worse pain, or bleeding.','กลับมาถ้ามีไข้ ปวดมากขึ้น หรือเลือดออก'],
+  ['Take this medicine after meals, three times a day.','กินยานี้หลังอาหาร วันละ 3 ครั้ง']])
+}
+];
+
+/* ---------- render ---------- */
+const main=document.getElementById('main'),chips=document.getElementById('chips');
+sections.forEach((s,i)=>{
+  const el=document.createElement('section');el.id='s-'+s.id;
+  el.innerHTML=`<h2><span class="n">${i+1}</span>${s.name}</h2>`+s.html();
+  main.appendChild(el);
+  const c=document.createElement('button');c.className='chip';c.textContent=(i+1)+'. '+s.name;
+  c.onclick=()=>{document.getElementById('s-'+s.id).scrollIntoView({behavior:'smooth'})};
+  chips.appendChild(c);
+});
+/* highlight current chip */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=sections.findIndex(s=>'s-'+s.id===e.target.id);[...chips.children].forEach((c,j)=>c.classList.toggle('on',i===j));chips.children[i].scrollIntoView({inline:'center',block:'nearest'})}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+/* offline / install */
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+/* speech */
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)};
+let curBtn=null;
+const FEM=/samantha|karen|moira|tessa|victoria|susan|allison|ava|serena|fiona|kate|zira|aria|jenny|michelle|emma|amy|joanna|salli|kendra|kimberly|ivy|libby|sonia|natasha|catherine|hazel|linda|heather|kyoko|haruka|sayaka|nanami|ayumi|yuna|sunhi|sun-hi|heami|ting-ting|tingting|mei-jia|meijia|sin-ji|sinji|xiaoxiao|xiaoyi|huihui|yaoyao|hanhan|milena|katya|irina|svetlana|tatyana|yelena|alena|laila|zariyah|mariam|hoda|salma|hedda|katja|anna|petra|marlene|vicki|marie|amelie|audrey|aurelie|julie|denise|hortense|virginie|female|woman/i;
+const MALE=/daniel|alex|fred|david|mark|guy|george|james|ryan|thomas|oliver|arthur|aaron|gordon|otoya|ichiro|hattori|kangkang|yunyang|yunxi|pavel|dmitry|maxim|yuri|maged|naayf|hamed|stefan|markus|jonas|killian|henri|paul|yannick|claude|male(?!.*female)|man\b/i;
+const LANGS=[{k:'en',n:'English',code:'en',tts:'en-US'},{k:'ja',n:'日本語',code:'ja',tts:'ja-JP',i:0},{k:'ko',n:'한국어',code:'ko',tts:'ko-KR',i:1},{k:'zh',n:'中文',code:'zh',tts:'zh-CN',i:2},{k:'ru',n:'Русский',code:'ru',tts:'ru-RU',i:3},{k:'ar',n:'العربية',code:'ar',tts:'ar-SA',i:4},{k:'de',n:'Deutsch',code:'de',tts:'de-DE',i:5},{k:'fr',n:'Français',code:'fr',tts:'fr-FR',i:6}];
+let LANG='en';
+const curLang=()=>LANGS.find(l=>l.k===LANG);
+function enVoices(){return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>v.lang.toLowerCase().startsWith(curLang().code))}
+function pickVoice(){
+  const vs=enVoices();if(!vs.length)return null;
+  const sel=document.getElementById('voice');
+  if(sel&&sel.value){const m=vs.find(v=>v.voiceURI===sel.value);if(m)return m}
+  const rank=v=>(FEM.test(v.name)?4:0)+(v.lang.replace('_','-').toLowerCase()===curLang().tts.toLowerCase()?2:0)+(/google|enhanced|premium|natural/i.test(v.name)?1:0)-(MALE.test(v.name)?5:0);
+  return vs.slice().sort((a,b)=>rank(b)-rank(a))[0];
+}
+function fillVoices(){
+  const sel=document.getElementById('voice');if(!sel)return;
+  const vs=enVoices(),keep=sel.value;
+  sel.innerHTML='<option value="">เสียงผู้หญิง (อัตโนมัติ)</option>'+vs.map(v=>`<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+  sel.value=[...sel.options].some(o=>o.value===keep)?keep:'';
+}
+function say(text,btn){
+  try{
+    if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){toast('เครื่อง/เบราว์เซอร์นี้ไม่รองรับเสียงอ่านออกเสียง ลองเปิดลิงก์ใน Chrome หรือ Safari');return}
+    const ss=window.speechSynthesis;
+    const same=curBtn===btn&&ss.speaking;
+    ss.cancel();
+    if(curBtn)curBtn.classList.remove('playing');
+    curBtn=null;
+    if(same)return;
+    const u=new SpeechSynthesisUtterance(text.replace(/[\[\]]/g,'').replace(/₂/g,'2').replace(/\s[–—]\s/g,'. ').replace(/\s*\/\s*/g,', ').replace(/\.\.\./g,', '));
+    u.lang=curLang().tts;
+    u.rate=document.getElementById('slow').checked?0.65:0.95;
+    const v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang}
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null};
+    btn.classList.add('playing');curBtn=btn;
+    ss.speak(u);
+  }catch(e){toast('เล่นเสียงไม่ได้ในเครื่องนี้')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.spk');if(!b)return;
+  const host=b.closest('.ph,.pic');if(!host)return;
+  const tl=host.querySelector('.tl'),en=host.querySelector('.en');
+  const text=(LANG!=='en'&&tl&&tl.textContent)?tl.textContent:(en&&en.textContent);
+  if(text)say(text,b);
+});
+if('speechSynthesis' in window)try{fillVoices();speechSynthesis.addEventListener('voiceschanged',fillVoices)}catch(e){}
+/* language */
+function applyLang(){
+  const l=curLang();
+  document.body.classList.toggle('alt',LANG!=='en');
+  document.querySelectorAll('.ph,.pic').forEach(h=>{
+    const tl=h.querySelector('.tl');if(!tl)return;
+    const t=TRK[h.dataset.en];
+    if(LANG==='en'||!t){tl.textContent='';tl.removeAttribute('lang');tl.removeAttribute('dir')}
+    else{tl.textContent=t[l.i];tl.setAttribute('lang',l.tts);tl.setAttribute('dir',LANG==='ar'?'rtl':'ltr')}
+  });
+  [...document.getElementById('langs').children].forEach((b,i)=>b.classList.toggle('on',LANGS[i].k===LANG));
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  fillVoices();
+}
+LANGS.forEach(l=>{
+  const b=document.createElement('button');b.className='lg'+(l.k==='en'?' on':'');b.textContent=l.n;
+  b.onclick=()=>{LANG=l.k;applyLang()};
+  document.getElementById('langs').appendChild(b);
+});
+/* search */
+document.getElementById('q').addEventListener('input',e=>{
+  const t=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.classList.toggle('hide',t&&!c.textContent.toLowerCase().includes(t));
+  });
+  document.querySelectorAll('section').forEach(s=>{
+    s.classList.toggle('hide',t&&![...s.querySelectorAll('.card')].some(c=>!c.classList.contains('hide')));
+  });
+});
+</script>
+</body>
+</html>
